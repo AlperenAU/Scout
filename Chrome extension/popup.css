@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{margin:0;width:390px;font:14px/1.45 "Segoe UI",sans-serif;color:#193b32;background:#f6f8f5}header,footer{background:white;padding:13px 16px}header{display:flex;align-items:center;gap:9px;border-bottom:1px solid #dce5dc;font-size:19px}header span{display:grid;place-items:center;color:#d5f499;background:#10614e;border-radius:9px;width:30px;height:30px}header small{margin-left:auto}small,p{color:#516860;font-size:12px}main{padding:14px 16px}h3,p{margin:4px 0 7px;overflow-wrap:anywhere}h3{font-size:16px}#site{display:block;color:#0b634c;overflow-wrap:anywhere}#status{font-size:13px;margin:12px 0 5px}#answers{overflow-y:auto;max-height:220px}article{padding:9px 12px;margin:6px 0;border:1px solid #dce5dc;background:white;border-radius:10px}label{display:flex;align-items:center;gap:7px;font-weight:600;overflow-wrap:anywhere}input[type=checkbox]{accent-color:#10614e;width:16px;height:16px;flex:none;margin:0}article input[type=text],textarea{padding:6px 9px;font:inherit;border:1px solid #ccd8d1;border-radius:7px;margin-top:6px;width:100%;color:inherit}article div{overflow-wrap:anywhere}article small{display:block}button{width:100%;border:0;border-radius:9px;background:#10614e;color:white;padding:11px;cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}footer{border-top:1px solid #dce5dc}#confirm{font-size:13px}#status.error{color:#8a421c}a{color:#10614e}
+nav:not([hidden]){display:flex;gap:4px;padding:4px;background:#e2ebe5;border-radius:10px;margin:10px 0}
+nav button{background:transparent;padding:8px 3px;font:600 12px "Segoe UI";color:#39574f}
+nav .selected{background:white;color:#105f4a;box-shadow:0 2px 3px #17352910}
+#answers{max-height:203px}
+#writer,#helper{max-height:364px;overflow-y:auto;padding-right:3px}
+#writer textarea{resize:vertical}
+#writer label{margin-top:7px}
+.secondary{background:#ebf5ef;color:#156551;border:1px solid #b6d8c7;padding:7px;font-size:12px}
+.pair{display:flex;gap:5px;align-items:center;margin:7px 0}
+.pair span{min-width:0;flex:1;overflow-wrap:anywhere}
+.pair button{width:auto;flex:none}
+.notice{color:#63450b;background:#fff3d7;border-radius:8px;padding:9px}
+.notice a{font-weight:600}
+#notice{font-size:12px;min-height:16px;margin-top:8px}
+article.cv{background:#eef8ef;border-color:#a4cdb8}
+article.cv div{margin:7px 0;font-weight:600}
+article.draft textarea{height:130px;font-size:13px}
+article.draft label{align-items:flex-start}
+article.draft input{margin-top:3px}
+.over{color:#a64421}
+#controls{padding:11px 16px}
+#controls p{line-height:1.35}
+#job h3{overflow:hidden;max-height:44px;line-height:1.3}
+#job p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

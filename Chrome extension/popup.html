@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scout · Application</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><span>➤</span><strong>Scout</strong><small>Application assistant</small></header>
+<main><section id="job"></section><nav hidden><button id="fieldsTab">Autofill</button><button id="writeTab">Draft answer</button><button id="copyTab">Profile &amp; CV</button></nav>
+<section id="autofill"><p id="status" role="status">Checking this tab…</p><div id="answers"></div></section>
+<section id="writer" hidden></section><section id="helper" hidden></section></main>
+<footer hidden id="controls"><label id="confirm"><input type="checkbox" id="destination">This is the correct employer and job.</label><p id="caution">Some forms save as you type. Check every answer before submitting.</p><button id="fill" disabled>Fill selected fields</button></footer>
+<script src="form.js"></script><script src="drafts.js"></script><script src="popup.js"></script></body></html>
