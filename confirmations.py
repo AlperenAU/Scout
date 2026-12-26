@@ -79,7 +79,7 @@ def parse(message):
     text=' '.join(parser.parts)
     # Exclude recommendations, quoted threads and footers before considering any URL.
     text=re.split(r'\b(?:similar (?:jobs|roles)|recommended (?:jobs|roles)|other jobs|you may also|jobs (?:for you|you may)|'
-                  r'explore more|more (?:jobs|roles)|original message|unsubscribe)\b',text,1,flags=re.I)[0][:5000]
+                  r'explore more|more (?:jobs|roles)|original message|unsubscribe)\b',text,maxsplit=1,flags=re.I)[0][:5000]
     clean=re.sub(r'https?://\S+',' ',text)
     evidence=feeds.norm(subject+' '+clean[:1800])
     if NEGATIVE.search(evidence) or not RECEIVED.search(evidence):return
