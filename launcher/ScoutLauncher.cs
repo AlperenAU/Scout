@@ -15,17 +15,34 @@ internal static class ScoutLauncher {
     static NotifyIcon tray;
     static bool closing;
     static string folder = AppDomain.CurrentDomain.BaseDirectory;
+    static string VersionArgument(string executable) {
+        return Path.GetFileName(executable).Equals("py.exe", StringComparison.OrdinalIgnoreCase) ? "-3 " : "";
+    }
+    static bool SupportsScout(string executable) {
+        if (!File.Exists(executable)) return false;
+        var check = new ProcessStartInfo(executable,
+            VersionArgument(executable) + "-I -S -c \"import sys; sys.exit(sys.version_info < (3, 10))\"");
+        check.UseShellExecute = false;
+        check.CreateNoWindow = true;
+        try {
+            using (var probe = Process.Start(check)) {
+                return probe.WaitForExit(5000) && probe.ExitCode == 0;
+            }
+        } catch (System.ComponentModel.Win32Exception) {
+            return false;
+        }
+    }
     static string FindPython() {
         // Keep existing MSYS2 installs working. Never search the downloads folder by default.
         const string msys = @"C:\msys64\ucrt64\bin\python.exe";
-        if (File.Exists(msys)) return msys;
+        if (SupportsScout(msys)) return msys;
         string path = Environment.GetEnvironmentVariable("PATH") ?? "";
         foreach (string name in new[] { "py.exe", "python.exe" }) {
             foreach (string item in path.Split(';')) {
                 string directory = item.Trim().Trim('"');
                 if (directory.Length < 3 || directory[1] != ':' || directory[2] != '\\') continue;
                 string candidate = Path.Combine(directory, name);
-                if (File.Exists(candidate)) return candidate;
+                if (SupportsScout(candidate)) return candidate;
             }
         }
         throw new IOException("Scout requires Python 3.10 or newer. Install Python for Windows, enable PATH and restart Scout.");
@@ -55,7 +72,7 @@ internal static class ScoutLauncher {
             string script = Path.Combine(folder,"scout.py");
             if (!File.Exists(script)) throw new IOException("Keep Scout.exe inside the Scout folder. Use a shortcut to launch it elsewhere.");
             string python = FindPython();
-            string version = Path.GetFileName(python).Equals("py.exe", StringComparison.OrdinalIgnoreCase) ? "-3 " : "";
+            string version = VersionArgument(python);
             var info = new ProcessStartInfo(python, version + "-B -s \"" + script + "\" --managed");
             info.WorkingDirectory = folder;
             info.UseShellExecute = false;
